@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFCO Systems - Reporte de Caixas Encontradas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Professional Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="ifco-logo">
+                        <div class="logo-icon">
+                            <span>IFCO</span>
+                        </div>
+                        <div class="logo-text">
+                            <h1>IFCO Systems</h1>
+                            <p>Sistema Profissional de Reporte</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-indicator">
+                    <div class="connection-status">
+                        <div class="status-dot" id="status-dot"></div>
+                        <span id="connection-text">Sistema Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Statistics Panel -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="total-boxes">0</span>
+                        <span class="stat-label">Total de Caixas</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="total-submissions">0</span>
+                        <span class="stat-label">Reportes Enviados</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">☁️</div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="cloud-submissions">0</span>
+                        <span class="stat-label">Sincronizados</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💾</div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="local-submissions">0</span>
+                        <span class="stat-label">Backup Local</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Title Section -->
+            <div class="title-section">
+                <h1 class="main-title">Reporte de Caixas Encontradas</h1>
+                <p class="title-description">Sistema integrado para reportar containers IFCO encontrados em estabelecimentos não credenciados</p>
+            </div>
+
+            <!-- Data Collection Form -->
+            <div class="form-section">
+                <div class="form-container">
+                    <form id="data-form" class="professional-form">
+                        <!-- Establishment Information -->
+                        <div class="form-group-section">
+                            <div class="section-header">
+                                <h3>📍 Informações do Estabelecimento</h3>
+                                <div class="section-progress">
+                                    <div class="progress-dot" data-step="1"></div>
+                                    <div class="progress-dot" data-step="2"></div>
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="estabelecimento">
+                                        Tipo de Estabelecimento <span class="required">*</span>
+                                    </label>
+                                    <select class="form-control" id="estabelecimento" name="estabelecimento" required>
+                                        <option value="">Selecione o tipo</option>
+                                        <option value="FEIRA LIVRE">Feira Livre</option>
+                                        <option value="VAREJISTA NÃO CREDENCIADO">Varejista Não Credenciado</option>
+                                        <option value="BANCA DE RUA">Banca de Rua</option>
+                                        <option value="LOJA HORTIFRUTI">Loja Hortifruti</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="nome_estabelecimento">
+                                        Nome do Estabelecimento <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="nome_estabelecimento" name="nome_estabelecimento" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Information -->
+                        <div class="form-group-section">
+                            <div class="section-header">
+                                <h3>🗺️ Localização</h3>
+                                <div class="section-progress">
+                                    <div class="progress-dot" data-step="1"></div>
+                                    <div class="progress-dot" data-step="2"></div>
+                                    <div class="progress-dot" data-step="3"></div>
+                                    <div class="progress-dot" data-step="4"></div>
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="cidade">
+                                        Cidade <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="cidade" name="cidade" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="uf">
+                                        Estado (UF) <span class="required">*</span>
+                                    </label>
+                                    <select class="form-control" id="uf" name="uf" required>
+                                        <option value="">Selecione</option>
+                                        <option value="AC">Acre</option>
+                                        <option value="AL">Alagoas</option>
+                                        <option value="AP">Amapá</option>
+                                        <option value="AM">Amazonas</option>
+                                        <option value="BA">Bahia</option>
+                                        <option value="CE">Ceará</option>
+                                        <option value="DF">Distrito Federal</option>
+                                        <option value="ES">Espírito Santo</option>
+                                        <option value="GO">Goiás</option>
+                                        <option value="MA">Maranhão</option>
+                                        <option value="MT">Mato Grosso</option>
+                                        <option value="MS">Mato Grosso do Sul</option>
+                                        <option value="MG">Minas Gerais</option>
+                                        <option value="PA">Pará</option>
+                                        <option value="PB">Paraíba</option>
+                                        <option value="PR">Paraná</option>
+                                        <option value="PE">Pernambuco</option>
+                                        <option value="PI">Piauí</option>
+                                        <option value="RJ">Rio de Janeiro</option>
+                                        <option value="RN">Rio Grande do Norte</option>
+                                        <option value="RS">Rio Grande do Sul</option>
+                                        <option value="RO">Rondônia</option>
+                                        <option value="RR">Roraima</option>
+                                        <option value="SC">Santa Catarina</option>
+                                        <option value="SP">São Paulo</option>
+                                        <option value="SE">Sergipe</option>
+                                        <option value="TO">Tocantins</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label class="form-label" for="rua">
+                                        Endereço <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="rua" name="rua" placeholder="Rua, número, bairro" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="cep">
+                                        CEP <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="cep" name="cep" placeholder="00000-000" maxlength="9" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collection Details -->
+                        <div class="form-group-section">
+                            <div class="section-header">
+                                <h3>📋 Detalhes do Reporte</h3>
+                                <div class="section-progress">
+                                    <div class="progress-dot" data-step="1"></div>
+                                    <div class="progress-dot" data-step="2"></div>
+                                    <div class="progress-dot" data-step="3"></div>
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="quantidade_caixas">
+                                        Quantidade de Caixas <span class="required">*</span>
+                                    </label>
+                                    <input type="number" class="form-control" id="quantidade_caixas" name="quantidade_caixas" min="1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="data">
+                                        Data do Reporte <span class="required">*</span>
+                                    </label>
+                                    <input type="date" class="form-control" id="data" name="data" required>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label class="form-label" for="nome_analista">
+                                        Nome do Responsável pelo Reporte <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="nome_analista" name="nome_analista" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Information (Optional) -->
+                        <div class="form-group-section optional-section">
+                            <div class="section-header">
+                                <h3>🏢 Informações do Fornecedor (Opcional)</h3>
+                                <div class="section-progress">
+                                    <div class="progress-dot" data-step="1"></div>
+                                    <div class="progress-dot" data-step="2"></div>
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="nome_fornecedor">
+                                        Nome do Fornecedor
+                                    </label>
+                                    <input type="text" class="form-control" id="nome_fornecedor" name="nome_fornecedor">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="codigo_fornecedor">
+                                        Código do Fornecedor
+                                    </label>
+                                    <input type="text" class="form-control" id="codigo_fornecedor" name="codigo_fornecedor">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary btn--large">
+                                <span class="btn-icon">📤</span>
+                                Enviar Reporte
+                            </button>
+                            <button type="button" class="btn btn--secondary" id="clear-form">
+                                <span class="btn-icon">🔄</span>
+                                Limpar Formulário
+                            </button>
+                            <button type="button" class="btn btn--outline" id="export-data">
+                                <span class="btn-icon">💾</span>
+                                Exportar Dados
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="success-icon">✅</div>
+                    <h3>Reporte Enviado com Sucesso!</h3>
+                </div>
+                <div class="modal-body">
+                    <p id="success-message">O reporte foi registrado com sucesso no sistema.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn--primary" id="close-success">Entendido</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">IFCO</span>
+                    <span class="footer-text">Sistema Profissional de Reporte</span>
+                </div>
+                <div class="footer-credits">
+                    <p>Developed by <strong>Savio Sousa</strong></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
